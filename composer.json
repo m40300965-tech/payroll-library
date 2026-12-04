@@ -1,0 +1,11 @@
+{
+    "name": "payroll/library",
+    "require": {
+        "phpoffice/phpspreadsheet": "*"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    }
+}
