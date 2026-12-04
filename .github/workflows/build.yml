@@ -1,0 +1,35 @@
+
+name: Build Excel Library
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, gd, zip, xml
+          tools: composer:v2
+
+      - name: Install Library
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: Security Check
+        run: composer audit
+
+      - name: Check Library
+        run: composer show phpoffice/phpspreadsheet
+
+      - name: Create ZIP
+        run: zip -r vendor.zip vendor composer.json composer.lock
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payroll-vendor
+          path: vendor.zip
